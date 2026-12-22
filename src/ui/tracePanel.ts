@@ -27,6 +27,7 @@ interface CallRecord {
 export class TracePanel {
   readonly root = el('section', { class: 'panel trace', 'aria-label': 'Call trace' });
   private readonly history = el('div', { class: 'history' });
+  private readonly errorsOnly = el('input', { type: 'checkbox', name: 'errors-only' });
   private readonly summary = el('div', { class: 'summary', 'aria-live': 'polite' });
   private readonly timeline = el('ol', { class: 'timeline' });
   private readonly calls: CallRecord[] = [];
@@ -34,7 +35,9 @@ export class TracePanel {
 
   constructor() {
     this.summary.append(el('p', { class: 'muted' }, 'Send a request to see how the broker handles it.'));
-    this.root.append(el('h2', {}, 'What the broker did'), this.history, this.summary, this.timeline);
+    this.errorsOnly.addEventListener('change', () => this.renderHistory());
+    const filter = el('label', { class: 'filter' }, this.errorsOnly, 'Errors only');
+    this.root.append(el('h2', {}, 'What the broker did'), filter, this.history, this.summary, this.timeline);
   }
 
   add(event: TraceEvent): void {
@@ -67,8 +70,9 @@ export class TracePanel {
   }
 
   private renderHistory(): void {
+    const visible = this.errorsOnly.checked ? this.calls.filter((call) => call.outcome?.error) : this.calls;
     this.history.replaceChildren(
-      ...this.calls.map((call) => {
+      ...visible.map((call) => {
         const item = button(call.id, 'chip', () => this.select(call));
         item.title = call.target;
         item.dataset.result = call.outcome ? (call.outcome.error ? 'error' : 'ok') : 'pending';

@@ -87,6 +87,8 @@ pre { margin: 6px 0 0; padding: 10px 12px; background: var(--paper); border: 1px
 
 /* Trace */
 .history { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.filter { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; }
+.filter input { width: auto; margin: 0; }
 .chip { font-size: 12.5px; padding: 3px 9px; }
 .chip[data-result='ok'] { color: var(--ok); }
 .chip[data-result='error'] { color: var(--bad); }
