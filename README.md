@@ -12,7 +12,7 @@ Clients ask for a procedure by service name. The broker finds a healthy instance
 | --- | --- | --- | --- | --- |
 | `currency` | TypeScript | JSON-RPC 2.0 (text) | 2 | `convert`, `listRates` |
 | `pricing` | AssemblyScript, compiled to WebAssembly | Custom binary frames | 2 | `quote`, `installments` |
-| `documents` | Python (Pyodide) | XML-RPC | 1 | `receipt`, `analyze` |
+| `documents` | Python (Pyodide) | XML-RPC | 1 | `receipt`, `analyze`, `slugify` |
 
 Every component runs in its own Web Worker thread and shares no memory with the others. All communication is message passing over `MessageChannel` links, and every link has the broker at one end. The whole system is therefore a static site that GitHub Pages can host.
 
