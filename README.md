@@ -4,6 +4,8 @@ A working prototype of the **Broker** architectural pattern, built for SENG315 &
 
 Live application: https://arsyqwe.github.io/broker-rpc-coordinator/
 
+One-minute demo: [docs/demo.mp4](docs/demo.mp4)
+
 Clients ask for a procedure by service name. The broker finds a healthy instance of that service, translates the call into the protocol the service speaks, and returns the answer. Clients never learn which instance, language or protocol was used.
 
 | Service | Written in | Protocol | Instances | Methods |

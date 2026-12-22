@@ -24,7 +24,7 @@ h2 { margin: 0; font-size: 16px; }
 footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
 
 /* System map */
-.topology { position: relative; display: grid; grid-template-columns: 220px 220px minmax(380px, 460px); justify-content: space-between; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.topology { position: relative; display: grid; grid-template-columns: minmax(150px, 210px) minmax(170px, 220px) minmax(390px, 460px); column-gap: 56px; justify-content: space-between; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 .topology svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .topology path { fill: none; stroke: #b4bec8; stroke-width: 1.5; transition: stroke 0.3s; }
 .topology path[data-state='down'] { stroke-dasharray: 4 5; stroke: var(--bad); }
