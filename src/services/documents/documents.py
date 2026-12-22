@@ -37,7 +37,19 @@ def analyze(text: str) -> dict:
     }
 
 
-METHODS = {"receipt": receipt, "analyze": analyze}
+TURKISH_LETTERS = str.maketrans("çğıöşü", "cgiosu")
+
+
+def slugify(text: str) -> dict:
+    """Turns a text into the form used in web addresses, such as "hello-world"."""
+    simple = text.replace("İ", "i").lower().translate(TURKISH_LETTERS)
+    words = re.findall(r"\w+", simple)
+    if not words:
+        raise xmlrpc.client.Fault(12, "Text contains no words")
+    return {"slug": "-".join(words)}
+
+
+METHODS = {"receipt": receipt, "analyze": analyze, "slugify": slugify}
 
 
 def handle(request: str) -> str:

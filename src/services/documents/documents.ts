@@ -33,6 +33,12 @@ export const documentsManifest = (instanceId: string): ServiceManifest => ({
         },
       ],
     },
+    {
+      name: 'slugify',
+      description: 'Turns a text into the form used in web addresses',
+      idempotent: true,
+      params: [{ name: 'text', type: 'string', minLength: 1, maxLength: 200, example: 'Hello World' }],
+    },
   ],
 });
 
