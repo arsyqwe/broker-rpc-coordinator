@@ -134,7 +134,7 @@ export class RequestPanel {
         field('Item', inputs.item),
         field('Unit price (USD)', inputs.unitPrice),
         field('Quantity', inputs.quantity),
-        field('Pay in', inputs.currency, 'USD, EUR, GBP, TRY or JPY'),
+        field('Pay in', inputs.currency, 'USD, EUR, GBP, TRY, JPY or CHF'),
       ),
       el('button', { type: 'submit', class: 'primary' }, 'Place order'),
       receipt,

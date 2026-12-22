@@ -21,7 +21,7 @@ export const currencyManifest = (instanceId: string): ServiceManifest => ({
 });
 
 /** Fixed sample rates (units per 1 USD), not live market data. */
-const RATES: Record<string, number> = { USD: 1, EUR: 0.9, GBP: 0.8, TRY: 40, JPY: 150 };
+const RATES: Record<string, number> = { USD: 1, EUR: 0.9, GBP: 0.8, TRY: 40, JPY: 150, CHF: 0.8 };
 
 class JsonRpcFault extends Error {
   constructor(

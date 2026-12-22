@@ -46,6 +46,13 @@ describe('Broker with its three services', () => {
     expect(result).toEqual({ amount: 90, currency: 'EUR', rate: 0.9 });
   });
 
+  it('converts to and from Swiss francs', async () => {
+    const toFrancs = await client.call('currency', 'convert', { ...convert, to: 'CHF' });
+    expect(toFrancs.result).toEqual({ amount: 80, currency: 'CHF', rate: 0.8 });
+    const toDollars = await client.call('currency', 'convert', { amount: 80, from: 'CHF', to: 'USD' });
+    expect(toDollars.result).toEqual({ amount: 100, currency: 'USD', rate: 1.25 });
+  });
+
   it('calls the WebAssembly service over binary frames', async () => {
     const { result } = await client.call('pricing', 'quote', { unitPrice: 49.9, quantity: 6, taxPercent: 20 });
     expect(result).toEqual({ subtotal: 299.4, discount: 14.97, tax: 56.89, total: 341.32 });
