@@ -2,7 +2,8 @@ import type { Outcome } from '../client/BrokerClient';
 import type { TraceEvent } from '../shared/protocol';
 import { button, el } from './dom';
 
-const MAX_CALLS = 12;
+/** Enough to keep every call of one burst. */
+const MAX_CALLS = 24;
 
 const STAGE_LABELS: Record<TraceEvent['stage'], string> = {
   received: 'Received',
@@ -40,6 +41,7 @@ export class TracePanel {
     const id = event.callId.split('/')[0];
     let call = this.calls.find((entry) => entry.id === id);
     if (!call) {
+      if (event.stage !== 'received') return; // already dropped from the history
       call = { id, target: event.target, events: [], outcome: null };
       this.calls.unshift(call);
       this.calls.length = Math.min(this.calls.length, MAX_CALLS);

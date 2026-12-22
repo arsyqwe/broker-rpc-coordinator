@@ -2,6 +2,8 @@
 
 A working prototype of the **Broker** architectural pattern, built for SENG315 & SENG451 Homework III (Group 6).
 
+Live application: https://arsyqwe.github.io/broker-rpc-coordinator/
+
 Clients ask for a procedure by service name. The broker finds a healthy instance of that service, translates the call into the protocol the service speaks, and returns the answer. Clients never learn which instance, language or protocol was used.
 
 | Service | Written in | Protocol | Instances | Methods |
@@ -11,6 +13,8 @@ Clients ask for a procedure by service name. The broker finds a healthy instance
 | `documents` | Python (Pyodide) | XML-RPC | 1 | `receipt`, `analyze` |
 
 Every component runs in its own Web Worker thread and shares no memory with the others. All communication is message passing over `MessageChannel` links, and every link has the broker at one end. The whole system is therefore a static site that GitHub Pages can host.
+
+![Architecture diagram](docs/architecture.png)
 
 ## What the broker does
 
